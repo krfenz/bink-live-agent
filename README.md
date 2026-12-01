@@ -303,3 +303,12 @@ Live2D 模型、RVC 音色模型**不包含**在本仓库中。
 <sub>主播能力和游戏能力解耦：换游戏不用重写主播，主播也不会因为换游戏而失忆。</sub>
 
 </div>
+
+---
+
+## 联系
+
+- **邮箱**：3313033885@qq.com
+- **Issue**：<https://github.com/krfenz/bink-live-agent/issues>
+
+想接自己的游戏、调直播参数、或者只是聊聊 Neuro-sama 那条路该怎么走，都欢迎直接发信。
