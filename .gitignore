@@ -1,0 +1,61 @@
+# ---- 敏感 / 本地状态，绝对不要提交 ----
+config.yaml
+config.local.yaml
+.env
+.venv/
+.temp/
+memory/
+logs/
+
+# 运行时产物
+game/io/*
+!game/io/cr_state.example.json
+runs/
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# 模型与权重（体积大，用 scripts/fetch_assets.py 下载）
+resources/models/*
+!resources/models/README.md
+**/weights/
+**/*.onnx
+**/*.pt
+**/*.pth
+**/*.gguf
+**/*.safetensors
+**/*.bin
+
+# 数据集
+**/datasets/
+**/card_samples/
+**/elixir_samples/
+**/unknown_units/
+**/replays/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv*/
+venv/
+.ipynb_checkpoints/
+
+# 构建 / 编辑器
+obj/
+bin/
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store

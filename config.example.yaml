@@ -1,0 +1,237 @@
+# bink 配置示例（全 API 方案，无需显卡）
+# 复制本文件为 config.yaml，填入你的 Key 后运行 python main.py
+
+pipeline:
+  # ===== 大语言模型（必选）=====
+  llm:
+    enable: true
+    # 三选一（把不用的删掉/注释掉即可，model_id 只能填一个）：
+    #   deepseek-chat                  -> DeepSeek
+    #   moonshot-v1-8k                 -> Kimi
+    #   doubao-seed-1-6-flash-250715   -> 豆包
+    model_id: deepseek-chat
+    openai_format: true
+    api_key: "sk-REPLACE_WITH_YOUR_DEEPSEEK_KEY"
+    # openai_format=true 时，predict_url 作为 OpenAI 客户端的 base_url
+    predict_url: "https://api.deepseek.com"
+    stream_predict_url: "https://api.deepseek.com"
+
+    # ===== 降级兜底：本地从模型 API（可选）=====
+    # 主-从非对称双模型：云端主模型做思考，本地从模型只做兜底。
+    # 从模型不再是本机 Ollama 进程，而是独立的 OpenAI 兼容推理 API 服务，
+    # 可跑在本机，也可跑在内网另一台 GPU 机器（改 base_url 即可）。
+    # 后端可用 Ollama / llama.cpp / vLLM，只要暴露 /v1/chat/completions。
+    fallback:
+      reply: "（网络有点问题，稍后再聊吧～）"   # 云端与从模型都不可用时的安全兜底文本
+      local:
+        enable: false                            # 没有本地推理服务时保持 false
+        base_url: "http://127.0.0.1:8000/v1"     # 本机；内网改成 http://192.168.x.x:8000/v1
+        api_key: "dummy"
+        model_name: "qwen2.5-3b-instruct"
+        timeout: 60.0                            # CPU 推理较慢，给足时间
+        temperature: 0.1                         # 固定参数：只做结构化任务
+        max_tokens: 256
+        retry: 1                                 # 失败重试次数，仍失败则返回兜底文本
+      circuit_breaker:                           # 只保护云端主模型
+        enable: true
+        failure_threshold: 3                     # 连续失败 3 次后熔断
+        recovery_timeout: 30.0                   # 30 秒后进入半开探测
+
+  # ===== 语音识别（可选）=====
+  asr:
+    enable: false
+    sample_rate: 16000
+    channels: 1
+    format: float32
+    # BaiduASR 或 WhisperASR
+    model_id: WhisperASR
+    predict_url: "http://127.0.0.1:11001/asr/predict"
+    stream_predict_url: "http://127.0.0.1:11001/asr/stream-predict"
+    baidu_asr_config:
+      api_key: ""
+      secret_key: ""
+    whisper_asr_config:
+      api_key: "sk-REPLACE_WITH_YOUR_OPENAI_KEY"
+      api_url: "https://api.openai.com/v1/audio/transcriptions"
+      model: "whisper-1"
+      language: null
+      prompt: null
+      temperature: 0.0
+      response_format: "json"
+
+  # ===== 语音合成（可选）=====
+  tts:
+    enable: false
+    # 目前 API 方案只有 BaiduTTS
+    model_id: BaiduTTS
+    predict_url: "http://127.0.0.1:11004/tts/predict"
+    stream_predict_url: "http://127.0.0.1:11004/tts/stream-predict"
+    baidu_tts_config:
+      api_key: ""
+      secret_key: ""
+
+  # ===== 以下均未启用，需要时再打开 =====
+  ocr:
+    enable: false
+    model_id: "paddlepaddle/PaddleOCR"
+    predict_url: "http://127.0.0.1:11000/ocr/predict"
+    stream_predict_url: "http://127.0.0.1:11000/ocr/stream-predict"
+
+  img_cap:
+    enable: false
+    model_id: "Salesforce/blip-image-captioning-large"
+    predict_url: "http://127.0.0.1:11000/img-cap/predict"
+    stream_predict_url: "http://127.0.0.1:11000/img-cap/stream-predict"
+
+  vid_cap:
+    enable: false
+    model_id: "iic/multi-modal_hitea_video-captioning_base_en"
+    predict_url: "http://127.0.0.1:11000/vid_cap/predict"
+    stream_predict_url: "http://127.0.0.1:11000/vid-cap/stream-predict"
+
+  vla:
+    enable: false
+    showui:
+      enable: false
+      model_id: "showlab/ShowUI-2B"
+      predict_url: "http://127.0.0.1:11000/vla/showui/predict"
+      stream_predict_url: "http://127.0.0.1:11000/vla/showui/stream-predict"
+
+# ===== 人格库（personas/<name>/persona.yaml）=====
+# 填人格名后，会用它覆盖下面的 character / voice，并决定记忆命名空间。
+persona: "bink"
+
+# ===== 记忆库（SQLite）=====
+memory:
+  enable: true
+  store: true                    # 是否把对话写入记忆库
+  path: "memory/bink_memory.db"
+  namespace: "bink"              # 按人格隔离，留空时自动用人格名
+  top_k: 4                       # 每轮检索注入的历史条数
+  max_inject_chars: 1200
+
+# ===== 语义记忆嵌入器（可选）=====
+embedder:
+  name: "null"                   # null=只用关键词；fastembed=语义检索（需 pip install fastembed）
+  model: "BAAI/bge-small-zh-v1.5"
+  cache_dir: ".models"           # 模型缓存放项目内，别塞 C 盘
+
+# ===== 耳朵（麦克风，默认关闭）=====
+ears:
+  enable: false
+  sample_rate: 16000
+  vad: "energy"                  # energy / webrtc
+  silence_ms: 700
+  max_utterance_s: 15.0
+
+# ===== 游戏控制器（状态驱动，不把图片喂给 LLM）=====
+game:
+  enable: false
+  mode: "generic"                # generic（通用）/ clash_royale（皇室战争，决策树驱动）
+  adapter: "default"
+  dry_run: true                  # 只观察不操作
+  tick_interval: 0.25
+  decision_interval: 3.0         # 决策最小间隔（硬下限 2 秒）
+  planner_history: 4             # 只保留最近 4 轮
+  max_actions: 0
+  change_threshold: 0.0          # 状态变化阈值，过滤抖动
+  state_source: "null"           # null / file / socket / yolo
+  state_path: ""                 # file：插件写的 JSON 路径
+  state_host: "127.0.0.1"
+  state_port: 0
+  state_timeout: 3.0
+  executor: "dry"                # dry / plugin / pynput
+  plugin_mode: "file"
+  plugin_path: ""
+  plugin_host: "127.0.0.1"
+  plugin_port: 0
+  memory_enable: true
+  memory_path: "memory/game_memory.json"
+  goals_path: "memory/game_goals.json"
+  metrics_path: "memory/game_metrics.jsonl"
+  decision_max_failures: 3         # 连续失败多少次后暂停决策
+  decision_backoff: 15.0           # 暂停时长（秒）
+  estop_hotkey: "f12"              # 全局急停热键，留空关闭
+  decision:                      # 决策通道：低频、短输出
+    base_url: ""                 # 留空回退主 LLM；本地可填 http://127.0.0.1:11434/v1
+    api_key: ""
+    model: ""
+    max_tokens: 256
+    temperature: 0.2
+    timeout: 60.0
+  commentary_enable: true
+  commentary_cooldown: 6.0       # 吐槽最小间隔（硬下限 5 秒）
+  commentary:                    # 吐槽通道：事件触发、可换人设模型
+    base_url: ""
+    api_key: ""
+    model: ""
+    max_tokens: 512
+    temperature: 0.8
+    timeout: 60.0
+
+# ===== 皇室战争（决策树驱动，实时卡牌）=====
+clash_royale:
+  state_source: "window"         # window=抓投屏窗口(快,推荐) / adb / manual / vision
+  window_title: "Phone-"         # QtScrcpy 投屏窗口标题前缀（Phone-<serial>）
+  state_path: "game/io/cr_state.json"
+  executor: "dry"                # dry=只打印；adb=手机 swipe；pynput=PC 拖拽
+  adb_path: ""                   # adb.exe 路径，留空自动查找（含 QtScrcpy 自带）
+  serial: ""                     # 设备序列号，留空用第一个
+  device_width: 1080
+  device_height: 2400
+  decision_interval: 0.8         # 决策间隔（秒），实时游戏比 3D 快
+  auto_battle: true              # 大厅是否自动点「对战」（关掉=只等你指挥）
+  explore: false                 # 是否让 bink 自主探索界面（写死的自主行为，默认关）
+  detect_interval: 0.3           # 识别节流（秒）：越小越灵敏、越费 CPU
+  stream_scale: 0.5              # 流式采集缩放（state_source=stream 时，越小越省 CPU）
+  perception_size: [540, 1200]   # 采集后降采样尺寸（省内存，默认 540×1200）
+  hand_backend: "ncc"            # 手牌识别后端：ncc（本地模板，默认）/ crbot（139 卡图哈希）
+  capture: "window"              # state_source=crbot 时用哪个采集（window / adb）
+  phase_fsm: true                # 启用阶段 FSM（开局/中期/双倍/加时）
+  llm_fallback: false            # 决策树给不出时用轻量 LLM 兜底选战术
+  outcome_path: "memory/game_outcomes.jsonl"
+  tree: ""                       # 自定义决策树 JSON 路径，空用内置默认
+  roles: {}                      # 覆盖/补充卡牌角色（win_condition/big_spell/...）
+  costs: {}                      # 覆盖/补充卡牌圣水花费
+  dry_run: true                  # 只打印放牌，不真点
+  window_left: 0                 # 游戏窗口在屏幕上的矩形（像素）
+  window_top: 0
+  window_width: 1920
+  window_height: 1080
+  arena: [0.0, 0.11, 1.0, 0.74]           # 竞技场在屏幕内的比例（1080x2400 标定）
+  card_slots: [[0.257,0.896],[0.421,0.896],[0.581,0.896],[0.741,0.896]]  # 手牌槽位置
+  drag_hold_ms: 120
+
+# ===== 角色人设 =====
+character:
+  bot_name: "bink"
+  persona: "你是一个活泼、可爱的 AI 虚拟主播，名字叫 bink，正在直播。你会用简短、口语化的中文和观众聊天，回答要自然、有感情，每次回复控制在两三句话以内。"
+  max_history: 20
+
+# ===== 语音朗读（免费 edge-tts，无需 Key）=====
+voice:
+  enable: true
+  voice: "zh-CN-XiaoxiaoNeural"   # 可选：zh-CN-YunxiNeural / zh-CN-XiaoyiNeural / ja-JP-NanamiNeural ...
+  # 可选：用 RVC 把 edge-tts 的语音换成目标音色（变声）
+  rvc:
+    enable: false
+    model: "deng.pth"             # RVC 的 assets/weights 下的模型名
+    f0_up: 0                      # 变调：男转女 +12，女转男 -12
+    f0_method: "rmvpe"            # rmvpe / fcpe / harvest / pm
+    index_rate: 0.75
+
+# ===== 主动交流 =====
+proactive:
+  enable: false
+  interval: 120                    # 空闲 120 秒后主动说一句
+  prompt: "（直播间现在比较安静，主动找观众聊一句吧，可以分享心情、吐槽或问个问题）"
+
+# ===== B 站弹幕 =====
+live_stream:
+  bilibili:
+    enable: false
+    room_id: 0                     # 填你的直播间房间号
+    credential:                    # 匿名可留空；需要登录态时填 Cookie
+      sessdata: ""
+      bili_jct: ""
+      buvid3: ""

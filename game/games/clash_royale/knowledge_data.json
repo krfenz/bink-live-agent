@@ -1,0 +1,1006 @@
+{
+  "mechanics": {
+    "圣水": "对局中随时间自动回复的资源，上限10点，用于打出卡牌，需合理规划避免溢出或空费。",
+    "卡组/手牌循环": "每套卡组8张牌，手牌显示4张，出牌后从牌库补入，形成固定循环，可通过记牌预判对手下一张。",
+    "公主塔": "每路一座防御塔，会攻击范围内敌方单位，被摧毁后该路失去主要防守火力。",
+    "国王塔": "基地核心塔，血量最高，前期不激活，公主塔被毁或国王塔受击后开始攻击。",
+    "皇冠": "摧毁一座公主塔得1皇冠，摧毁国王塔直接得3皇冠并获胜，常规胜利需拿2皇冠或时间结束时皇冠多。",
+    "加时/突然死亡": "常规3分钟平局后进入加时，加时内先摧毁一座塔者胜，若仍平则比较塔血量或进入突然死亡。",
+    "觉醒(Evolution)": "部分卡牌可觉醒，觉醒卡在循环中需打出若干次后触发强化形态，拥有额外效果或数值。",
+    "精英(Elite)": "精英卡为更高等级强化版本，提供更强属性，通常通过特定升级或活动获得。",
+    "英雄(Champion 主动技能)": "英雄卡在场时可手动释放主动技能，有冷却时间，需消耗圣水或满足条件施放。",
+    "法术": "直接对区域造成伤害或效果，可越塔打击，用于清场、斩杀或打断，需注意圣水交换。",
+    "建筑": "放置后固定在场上的单位，可吸引敌方部队仇恨并持续输出或生产，常用于防守与拉扯。",
+    "对空/对地": "部队分对空、对地或两者兼备，对空单位能打空中目标，对地单位只能打地面，需搭配避免被空军克制。",
+    "常见对战常识(留圣水/算费/推塔)": "时刻保留圣水应对反击，计算双方费用差寻找优势，优先推一路公主塔再转攻国王塔。"
+  },
+  "cards": {
+    "archer_queen": {
+      "cost": 5,
+      "type": "troop",
+      "target": "all",
+      "rarity": "champion",
+      "role": "support"
+    },
+    "archers": {
+      "cost": 3,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "support"
+    },
+    "archers_ev1": {
+      "cost": 3,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "support"
+    },
+    "arrows": {
+      "cost": 3,
+      "type": "spell",
+      "target": "all",
+      "rarity": "common",
+      "role": "small_spell"
+    },
+    "baby_dragon": {
+      "cost": 4,
+      "type": "troop",
+      "target": "all",
+      "rarity": "epic",
+      "role": "support"
+    },
+    "balloon": {
+      "cost": 5,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "epic",
+      "role": "win_condition"
+    },
+    "bandit": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "mini_tank"
+    },
+    "barbarian_barrel": {
+      "cost": 2,
+      "type": "spell",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "small_spell"
+    },
+    "barbarian_hut": {
+      "cost": 7,
+      "type": "building",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "barbarian_launcher": {
+      "cost": 5,
+      "type": "building",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "barbarians": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "barbarians_ev1": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "bats": {
+      "cost": 2,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "bats_ev1": {
+      "cost": 2,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "battle_healer": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "battle_ram": {
+      "cost": 4,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "rare",
+      "role": "win_condition"
+    },
+    "blank": {
+      "cost": 0,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "bomb_tower": {
+      "cost": 4,
+      "type": "building",
+      "target": "ground",
+      "rarity": "common",
+      "role": "building"
+    },
+    "bomber": {
+      "cost": 2,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "support"
+    },
+    "bowler": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "support"
+    },
+    "cannon": {
+      "cost": 3,
+      "type": "building",
+      "target": "ground",
+      "rarity": "common",
+      "role": "building"
+    },
+    "cannon_cart": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "mini_tank"
+    },
+    "card_champion_unknown": {
+      "cost": 0,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "champion",
+      "role": "support"
+    },
+    "card_legendary_unknown": {
+      "cost": 0,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "clone": {
+      "cost": 3,
+      "type": "spell",
+      "target": "all",
+      "rarity": "epic",
+      "role": "small_spell"
+    },
+    "dark_prince": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "mini_tank"
+    },
+    "dart_goblin": {
+      "cost": 3,
+      "type": "troop",
+      "target": "all",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "earthquake": {
+      "cost": 3,
+      "type": "spell",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "small_spell"
+    },
+    "electro_dragon": {
+      "cost": 5,
+      "type": "troop",
+      "target": "all",
+      "rarity": "epic",
+      "role": "support"
+    },
+    "electro_giant": {
+      "cost": 8,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "epic",
+      "role": "win_condition"
+    },
+    "electro_spirit": {
+      "cost": 1,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "electro_wizard": {
+      "cost": 4,
+      "type": "troop",
+      "target": "all",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "elite_barbarians": {
+      "cost": 6,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "elixir_collector": {
+      "cost": 6,
+      "type": "building",
+      "target": "buildings",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "elixir_golem": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "executioner": {
+      "cost": 5,
+      "type": "troop",
+      "target": "all",
+      "rarity": "epic",
+      "role": "support"
+    },
+    "fire_spirit": {
+      "cost": 1,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "fire_spirits": {
+      "cost": 1,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "fireball": {
+      "cost": 4,
+      "type": "spell",
+      "target": "all",
+      "rarity": "rare",
+      "role": "big_spell"
+    },
+    "firecracker": {
+      "cost": 3,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "support"
+    },
+    "firecracker_ev1": {
+      "cost": 3,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "support"
+    },
+    "fisherman": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "mini_tank"
+    },
+    "flying_machine": {
+      "cost": 4,
+      "type": "troop",
+      "target": "all",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "freeze": {
+      "cost": 4,
+      "type": "spell",
+      "target": "all",
+      "rarity": "epic",
+      "role": "small_spell"
+    },
+    "furnace": {
+      "cost": 4,
+      "type": "building",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "giant": {
+      "cost": 5,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "rare",
+      "role": "win_condition"
+    },
+    "giant_skeleton": {
+      "cost": 6,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "tank"
+    },
+    "giant_snowball": {
+      "cost": 2,
+      "type": "spell",
+      "target": "all",
+      "rarity": "common",
+      "role": "small_spell"
+    },
+    "goblin_barrel": {
+      "cost": 3,
+      "type": "spell",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "win_condition"
+    },
+    "goblin_cage": {
+      "cost": 4,
+      "type": "building",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "goblin_drill": {
+      "cost": 4,
+      "type": "building",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "win_condition"
+    },
+    "goblin_gang": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "goblin_giant": {
+      "cost": 5,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "epic",
+      "role": "win_condition"
+    },
+    "goblin_hut": {
+      "cost": 5,
+      "type": "building",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "goblins": {
+      "cost": 2,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "golden_knight": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "champion",
+      "role": "mini_tank"
+    },
+    "golem": {
+      "cost": 8,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "epic",
+      "role": "tank"
+    },
+    "graveyard": {
+      "cost": 5,
+      "type": "spell",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "win_condition"
+    },
+    "guards": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "swarm"
+    },
+    "heal": {
+      "cost": 1,
+      "type": "spell",
+      "target": "all",
+      "rarity": "rare",
+      "role": "small_spell"
+    },
+    "heal_spirit": {
+      "cost": 1,
+      "type": "troop",
+      "target": "air",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "hog_rider": {
+      "cost": 4,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "rare",
+      "role": "win_condition"
+    },
+    "hunter": {
+      "cost": 4,
+      "type": "troop",
+      "target": "air",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "ice_golem": {
+      "cost": 2,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "rare",
+      "role": "cycle"
+    },
+    "ice_spirit": {
+      "cost": 1,
+      "type": "troop",
+      "target": "air",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "ice_spirit_ev1": {
+      "cost": 1,
+      "type": "troop",
+      "target": "air",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "ice_wizard": {
+      "cost": 3,
+      "type": "troop",
+      "target": "air",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "inferno_dragon": {
+      "cost": 4,
+      "type": "troop",
+      "target": "air",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "inferno_tower": {
+      "cost": 5,
+      "type": "building",
+      "target": "air",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "knight": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "mini_tank"
+    },
+    "knight_ev1": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "mini_tank"
+    },
+    "lava_hound": {
+      "cost": 7,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "legendary",
+      "role": "tank"
+    },
+    "lightning": {
+      "cost": 6,
+      "type": "spell",
+      "target": "all",
+      "rarity": "epic",
+      "role": "big_spell"
+    },
+    "little_prince": {
+      "cost": 3,
+      "type": "troop",
+      "target": "air",
+      "rarity": "champion",
+      "role": "support"
+    },
+    "lumberjack": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "mini_tank"
+    },
+    "magic_archer": {
+      "cost": 4,
+      "type": "troop",
+      "target": "air",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "mega_knight": {
+      "cost": 7,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "tank"
+    },
+    "mega_minion": {
+      "cost": 3,
+      "type": "troop",
+      "target": "air",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "mighty_miner": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "champion",
+      "role": "mini_tank"
+    },
+    "miner": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "win_condition"
+    },
+    "minion_horde": {
+      "cost": 5,
+      "type": "troop",
+      "target": "air",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "minions": {
+      "cost": 3,
+      "type": "troop",
+      "target": "air",
+      "rarity": "common",
+      "role": "swarm"
+    },
+    "minipekka": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "mini_tank"
+    },
+    "mirror": {
+      "cost": 1,
+      "type": "spell",
+      "target": "all",
+      "rarity": "epic",
+      "role": "cycle"
+    },
+    "monk": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "champion",
+      "role": "mini_tank"
+    },
+    "mortar": {
+      "cost": 4,
+      "type": "building",
+      "target": "ground",
+      "rarity": "common",
+      "role": "win_condition"
+    },
+    "mortar_ev1": {
+      "cost": 4,
+      "type": "building",
+      "target": "ground",
+      "rarity": "common",
+      "role": "win_condition"
+    },
+    "mother_witch": {
+      "cost": 4,
+      "type": "troop",
+      "target": "air",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "musketeer": {
+      "cost": 4,
+      "type": "troop",
+      "target": "air",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "night_witch": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "party_hut": {
+      "cost": 5,
+      "type": "building",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "party_rocket": {
+      "cost": 6,
+      "type": "spell",
+      "target": "all",
+      "rarity": "rare",
+      "role": "big_spell"
+    },
+    "pekka": {
+      "cost": 7,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "tank"
+    },
+    "phoenix": {
+      "cost": 4,
+      "type": "troop",
+      "target": "air",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "poison": {
+      "cost": 4,
+      "type": "spell",
+      "target": "all",
+      "rarity": "epic",
+      "role": "big_spell"
+    },
+    "prince": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "mini_tank"
+    },
+    "princess": {
+      "cost": 3,
+      "type": "troop",
+      "target": "all",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "princess_ev1": {
+      "cost": 3,
+      "type": "troop",
+      "target": "all",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "ice_golem_elite": {
+      "cost": 2,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "rare",
+      "role": "cycle"
+    },
+    "rage": {
+      "cost": 2,
+      "type": "spell",
+      "target": "all",
+      "rarity": "epic",
+      "role": "support"
+    },
+    "raging_prince": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "champion",
+      "role": "mini_tank"
+    },
+    "ram_rider": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "win_condition"
+    },
+    "rascals": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "support"
+    },
+    "rocket": {
+      "cost": 6,
+      "type": "spell",
+      "target": "all",
+      "rarity": "rare",
+      "role": "big_spell"
+    },
+    "royal_delivery": {
+      "cost": 3,
+      "type": "spell",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "small_spell"
+    },
+    "royal_ghost": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "mini_tank"
+    },
+    "royal_giant": {
+      "cost": 6,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "common",
+      "role": "win_condition"
+    },
+    "royal_giant_ev1": {
+      "cost": 6,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "common",
+      "role": "win_condition"
+    },
+    "royal_hogs": {
+      "cost": 5,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "common",
+      "role": "win_condition"
+    },
+    "royal_recruits": {
+      "cost": 7,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "support"
+    },
+    "royal_recruits_ev1": {
+      "cost": 7,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "support"
+    },
+    "santa_hog_rider": {
+      "cost": 4,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "legendary",
+      "role": "win_condition"
+    },
+    "skeleton_army": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "swarm"
+    },
+    "skeleton_barrel": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "swarm"
+    },
+    "skeleton_dragons": {
+      "cost": 4,
+      "type": "troop",
+      "target": "air",
+      "rarity": "epic",
+      "role": "support"
+    },
+    "skeleton_king": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "champion",
+      "role": "tank"
+    },
+    "skeletons": {
+      "cost": 1,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "skeletons_ev1": {
+      "cost": 1,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "sparky": {
+      "cost": 6,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "win_condition"
+    },
+    "spear_goblins": {
+      "cost": 2,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "super_archers": {
+      "cost": 6,
+      "type": "troop",
+      "target": "all",
+      "rarity": "common",
+      "role": "support"
+    },
+    "super_hog_rider": {
+      "cost": 4,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "legendary",
+      "role": "win_condition"
+    },
+    "super_ice_golem": {
+      "cost": 2,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "cycle"
+    },
+    "super_lava_hound": {
+      "cost": 7,
+      "type": "troop",
+      "target": "air",
+      "rarity": "legendary",
+      "role": "tank"
+    },
+    "super_magic_archer": {
+      "cost": 4,
+      "type": "troop",
+      "target": "all",
+      "rarity": "legendary",
+      "role": "support"
+    },
+    "super_mini_pekka": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "mini_tank"
+    },
+    "super_witch": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "support"
+    },
+    "terry": {
+      "cost": 3,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "tesla": {
+      "cost": 4,
+      "type": "building",
+      "target": "air",
+      "rarity": "common",
+      "role": "building"
+    },
+    "the_log": {
+      "cost": 2,
+      "type": "spell",
+      "target": "ground",
+      "rarity": "legendary",
+      "role": "small_spell"
+    },
+    "three_musketeers": {
+      "cost": 9,
+      "type": "troop",
+      "target": "all",
+      "rarity": "rare",
+      "role": "win_condition"
+    },
+    "tombstone": {
+      "cost": 3,
+      "type": "building",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "building"
+    },
+    "tornado": {
+      "cost": 3,
+      "type": "spell",
+      "target": "all",
+      "rarity": "epic",
+      "role": "small_spell"
+    },
+    "valkyrie": {
+      "cost": 4,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "mini_tank"
+    },
+    "wall_breakers": {
+      "cost": 2,
+      "type": "troop",
+      "target": "buildings",
+      "rarity": "common",
+      "role": "cycle"
+    },
+    "warmth": {
+      "cost": 2,
+      "type": "spell",
+      "target": "all",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "witch": {
+      "cost": 5,
+      "type": "troop",
+      "target": "ground",
+      "rarity": "epic",
+      "role": "support"
+    },
+    "wizard": {
+      "cost": 5,
+      "type": "troop",
+      "target": "all",
+      "rarity": "rare",
+      "role": "support"
+    },
+    "x_bow": {
+      "cost": 6,
+      "type": "building",
+      "target": "ground",
+      "rarity": "rare",
+      "role": "win_condition"
+    },
+    "zap": {
+      "cost": 2,
+      "type": "spell",
+      "target": "all",
+      "rarity": "common",
+      "role": "small_spell"
+    },
+    "zappies": {
+      "cost": 4,
+      "type": "troop",
+      "target": "all",
+      "rarity": "rare",
+      "role": "support"
+    }
+  }
+}

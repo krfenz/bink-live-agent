@@ -1,0 +1,21 @@
+# 统一换行，避免 Windows/Linux 互相污染
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.cs  text eol=crlf
+*.csproj text eol=crlf
+
+# 二进制
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.onnx binary
+*.pt binary
+*.pth binary
+*.gguf binary
+
+# 语言统计：第三方代码不算我们的
+vendor/bink_data/* linguist-vendored
+game/games/clash_royale/vision/crbot/* linguist-vendored

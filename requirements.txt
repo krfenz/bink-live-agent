@@ -1,0 +1,49 @@
+# bink-live-agent 依赖
+# 安装（推荐 uv；国内可加 --index-url https://pypi.tuna.tsinghua.edu.cn/simple）：
+#   uv venv --python 3.11 .venv
+#   uv pip install -r requirements.txt
+#
+# 说明：
+# - bink_data（Pipeline 数据模型）已 vendor 进仓库（vendor/bink_data，源自 zerolan-data），
+#   下面用本地路径安装，无需访问 GitHub，离线可重建。
+# - Windows 专属的重依赖用环境标记隔离，Linux/macOS 上 `pip install -r` 不会中断。
+
+./vendor/bink_data
+
+pydantic<=2.11
+requests
+openai
+typeguard
+loguru
+pyyaml
+aiohttp
+urllib3
+numpy
+scipy
+soundfile
+pydub
+librosa
+edge-tts
+pygame
+bilibili-api-python   # bot.py 的 B 站弹幕需要
+pynput
+
+# --- 界面 / 形象 ---
+PyQt5
+PyOpenGL
+live2d-py==0.5.0; sys_platform == "win32"
+
+# --- 视觉识别（ONNX）---
+# Windows 走 DirectML 加速；其它平台用 CPU 版即可
+onnxruntime-directml; sys_platform == "win32"
+onnxruntime; sys_platform != "win32"
+
+# --- 可选：Whisper ASR 的 CUDA 运行库（有 N 卡再装，会占约 2GB）---
+# nvidia-cublas-cu12
+# nvidia-cudnn-cu12
+# nvidia-cuda-runtime-cu12
+
+# --- 可选：训练视觉模型（有 GPU 再装，体积大）---
+# torch torchvision
+# ultralytics
+# opencv-python
